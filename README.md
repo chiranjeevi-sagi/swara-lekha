@@ -3,15 +3,9 @@
 **Vedic text editor and converter**
 
 Swaralekha (*svara* + *lekha*, "writing with the swaras") is an editor and
-transliterator for Vedic text. Type or paste a mantra in **Baraha** (`.brh`), edit it, and read it in Devanagari, IAST, Telugu, Tamil,
+transliterator for Vedic text. Type or paste a mantra in **Baraha** (`.brh`)
+or **Unicode**, edit it, and read it in Devanagari, IAST, Telugu, Tamil,
 Kannada or Malayalam as you type, with every swara mark kept.
-
-## Scope
-
-Swaralekha currently converts **Baraha** texts into Devanagari, IAST, Telugu,
-Tamil, Kannada and Malayalam. Support for **SLP1** and **Unicode** input is
-planned. It is most useful for Kṛṣṇa Yajurveda chants from KYVeda, Veda VMS
-and related sources.
 
 **Use it:** https://chiranjeevi-sagi.github.io/swara-lekha/
 
