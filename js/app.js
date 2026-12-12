@@ -5,7 +5,7 @@
 
   const $ = id => document.getElementById(id);
   const input = $("input"), output = $("output"), readAs = $("read-as");
-  const inStatus = $("in-status"), outStatus = $("out-status");
+  const inStatus = $("in-status"), outStatus = $("out-status"), clearBtn = $("clear");
   const tabs = [...document.querySelectorAll("#scripts [data-script]")];
 
   const NAMES = {
@@ -58,6 +58,7 @@
   function convert() {
     scheduled = 0;
     const text = input.value;
+    clearBtn.disabled = !text;
     if (!text.trim()) {
       devanagari = "";
       render();
@@ -164,6 +165,18 @@
       inStatus.textContent = FILE_ERRORS[err.code] || `Could not open ${file.name}.`;
     }
   }
+
+  // Deleting through the editor keeps Ctrl+Z able to bring the text back.
+  clearBtn.addEventListener("click", () => {
+    input.focus();
+    input.select();
+    if (!document.execCommand("delete")) {
+      input.value = "";
+      convert();
+    }
+    fileStem = "converted";
+    hidePop();
+  });
 
   $("attach").addEventListener("click", () => $("file").click());
   $("file").addEventListener("change", e => {

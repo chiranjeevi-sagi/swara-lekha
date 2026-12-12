@@ -144,9 +144,10 @@ button { cursor: pointer; line-height: 1.25; }
   color: var(--accent);
   transition: background-color .12s, color .12s, border-color .12s;
 }
-.ghost:hover { background: var(--accent); color: #fff; }
-.ghost:active { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
-[data-theme="dark"] .ghost:hover, [data-theme="dark"] .ghost:active { color: #10161f; }
+.ghost:hover:not(:disabled) { background: var(--accent); color: #fff; }
+.ghost:disabled { border-color: var(--line); color: var(--muted); cursor: default; }
+.ghost:active:not(:disabled) { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+[data-theme="dark"] .ghost:hover:not(:disabled), [data-theme="dark"] .ghost:active:not(:disabled) { color: #10161f; }
 
 .link {
   border: 0;
